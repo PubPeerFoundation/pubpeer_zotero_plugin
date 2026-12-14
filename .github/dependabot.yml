@@ -1,0 +1,30 @@
+version: 2
+
+# Minor and patch updates come as one weekly PR per ecosystem.
+# A major update comes alone, as it may need code changes.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: "⬆️"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: "⬆️"
